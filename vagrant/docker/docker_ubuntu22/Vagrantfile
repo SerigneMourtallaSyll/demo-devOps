@@ -5,11 +5,14 @@
 #   + On Linux  => export ENABLE_ZSH="true"
 
 Vagrant.configure("2") do |config|
+  config.vm.boot_timeout = 600
   config.vm.define "docker" do |docker|
     docker.vm.box = "eazytraining/ubuntu2204"
     docker.vm.box_version = "1.0"
-    docker.vm.network "private_network", type: "dhcp"
+    docker.vm.network "private_network", ip: "192.168.56.10"
     docker.vm.hostname = "docker"
+    docker.vm.synced_folder "C:/Users/HP/Desktop", "/home/vagrant/Desktop"
+    docker.ssh.connect_timeout = 300
     docker.vm.provider "virtualbox" do |v|
       v.name = "docker"
       v.memory = 4096
